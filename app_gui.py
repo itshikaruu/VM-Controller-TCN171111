@@ -212,6 +212,8 @@ class VendingControllerApp:
             )
             btn.grid(row=r, column=c, padx=2, pady=2, sticky="nsew")
             self.slot_buttons[slot_num] = btn
+        self._default_btn_bg = self.slot_buttons[1].cget("bg")
+        self._default_btn_fg = self.slot_buttons[1].cget("fg")
         for c in range(10):
             grid_frame.columnconfigure(c, weight=1)
         for r in range(8):
@@ -611,7 +613,7 @@ class VendingControllerApp:
                 else:
                     btn.configure(bg="#cf222e", fg="white")
             else:
-                btn.configure(bg="SystemButtonFace", fg="black")
+                btn.configure(bg=self._default_btn_bg, fg=self._default_btn_fg)
 
     def _reset_slot_colors(self) -> None:
         self.slot_test_status.clear()
